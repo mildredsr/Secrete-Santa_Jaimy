@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para Jaimy V. | Cozy Christmas</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Nunito', sans-serif;
+      background-color: #f8f3eb;
+      color: #55483e;
+    }
+
+    header {
+      text-align: center;
+      padding: 35px 20px 25px;
+      background-color: #fffaf3;
+    }
+
+    .decoracion {
+      font-size: 25px;
+      letter-spacing: 9px;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      color: #a64246;
+      font-size: clamp(27px, 5vw, 40px);
+      margin: 0;
+      font-weight: 800;
+    }
+
+    header p {
+      margin: 8px 0 0;
+      color: #8b796b;
+      font-size: 15px;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: auto;
+      padding: 30px 20px 45px;
+    }
+
+    .introduccion {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .introduccion h2 {
+      color: #57745c;
+      font-size: 21px;
+      margin: 0 0 5px;
+    }
+
+    .introduccion p {
+      color: #8b796b;
+      margin: 0;
+      font-size: 14px;
+    }
+
+    .panel {
+      background-color: #fffaf5;
+      border: 2px solid #eadfd2;
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: 0 6px 18px rgba(100, 72, 50, 0.08);
+    }
+
+    .seleccion-dibujos {
+      margin-bottom: 22px;
+    }
+
+    .seleccion-dibujos h3,
+    .controles h3 {
+      color: #57745c;
+      font-size: 16px;
+      margin: 0 0 12px;
+    }
+
+    .botones-dibujos {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      transition: 0.2s ease;
+    }
+
+    .boton-dibujo {
+      background-color: #f2e7da;
+      color: #725d4e;
+      padding: 9px 17px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .boton-dibujo:hover,
+    .boton-dibujo.activo {
+      background-color: #a64246;
+      color: white;
+    }
+
+    .controles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
+      align-items: flex-start;
+      margin-bottom: 20px;
+    }
+
+    .grupo-control {
+      min-width: 160px;
+    }
+
+    .paleta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .color {
+      width: 29px;
+      height: 29px;
+      border-radius: 50%;
+      border: 2px solid white;
+      outline: 1px solid #e2d5c8;
+      cursor: pointer;
+    }
+
+    .color.activo {
+      outline: 3px solid #a64246;
+      transform: scale(1.1);
+    }
+
+    .color-personalizado {
+      width: 34px;
+      height: 34px;
+      padding: 2px;
+      border: 1px solid #ddcfc1;
+      border-radius: 50%;
+      background: white;
+      cursor: pointer;
+    }
+
+    .opciones {
+      display: flex;
+      gap: 7px;
+    }
+
+    .opcion {
+      background-color: #f2e7da;
+      color: #725d4e;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .opcion.activo {
+      background-color: #57745c;
+      color: white;
+    }
+
+    .herramientas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin: 18px 0;
+    }
+
+    .herramienta {
+      background-color: #eee5da;
+      color: #665548;
+      padding: 9px 15px;
+      border-radius: 11px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .herramienta:hover {
+      background-color: #e5d5c5;
+    }
+
+    .herramienta.borrar {
+      background-color: #f3dddd;
+      color: #a64246;
+    }
+
+    .area-canvas {
+      width: 100%;
+      padding: 15px;
+      background-color: #f3e9de;
+      border: none;
+      border-radius: 18px;
+    }
+
+    .contenedor-dibujo {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      background-color: white;
+      border-radius: 10px;
+      margin: auto;
+    }
+
+    #canvas,
+    #plantilla {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    #canvas {
+      z-index: 1;
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    #plantilla {
+      z-index: 2;
+      object-fit: fill;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    footer {
+      text-align: center;
+      padding: 22px 15px;
+      color: #9a8272;
+      font-size: 13px;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        padding: 28px 15px 20px;
+      }
+
+      main {
+        padding: 20px 12px 30px;
+      }
+
+      .panel {
+        padding: 15px;
+        border-radius: 17px;
+      }
+
+      .controles {
+        gap: 18px;
+      }
+
+      .grupo-control {
+        width: 100%;
+      }
+
+      .area-canvas {
+        padding: 8px;
+      }
+
+      .herramientas {
+        gap: 7px;
+      }
+
+      .herramienta {
+        flex: 1;
+        padding: 9px 8px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="decoracion">✦ 🎄 ✦</div>
+    <h1>Coloring Book</h1>
+  </header>
+
+  <main>
+
+    <section class="introduccion">
+      <h2>Para Jaimy Valenzuela</h2>
+    </section>
+
+    <section class="panel">
+
+      <div class="seleccion-dibujos">
+        <h3>🎁 Elige un dibujo para colorear</h3>
+
+        <div class="botones-dibujos">
+          <button class="boton-dibujo activo" onclick="cambiarDibujo(0)">
+            Dibujo 1
+          </button>
+
+          <button class="boton-dibujo" onclick="cambiarDibujo(1)">
+            Dibujo 2
+          </button>
+
+          <button class="boton-dibujo" onclick="cambiarDibujo(2)">
+            Dibujo 3
+          </button>
+        </div>
+      </div>
+
+      <div class="controles">
+
+        <div class="grupo-control">
+          <h3>✨ Colores</h3>
+
+          <div class="paleta">
+            <button class="color activo" style="background:#a64246" data-color="#a64246" aria-label="Rojo"></button>
+            <button class="color" style="background:#57745c" data-color="#57745c" aria-label="Verde"></button>
+            <button class="color" style="background:#e6b85c" data-color="#e6b85c" aria-label="Dorado"></button>
+            <button class="color" style="background:#d88e91" data-color="#d88e91" aria-label="Rosa"></button>
+            <button class="color" style="background:#b9c9d6" data-color="#b9c9d6" aria-label="Azul"></button>
+
+            <input
+              type="color"
+              id="colorPersonalizado"
+              class="color-personalizado"
+              value="#a64246"
+              title="Elegir otro color"
+            >
+          </div>
+        </div>
+
+        <div class="grupo-control">
+          <h3>🖌️ Grosor del pincel</h3>
+
+          <div class="opciones">
+            <button class="opcion" data-size="4">Fino</button>
+            <button class="opcion activo" data-size="10">Medio</button>
+            <button class="opcion" data-size="20">Grueso</button>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="herramientas">
+        <button class="herramienta" onclick="deshacer()">↶ Deshacer</button>
+        <button class="herramienta" onclick="seleccionarBorrador()">⌫ Borrador</button>
+        <button class="herramienta borrar" onclick="limpiar()">✕ Limpiar dibujo</button>
+      </div>
+
+      <div class="area-canvas">
+        <div class="contenedor-dibujo" id="contenedorDibujo">
+          <canvas id="canvas" width="1000" height="1000"></canvas>
+          <img id="plantilla" src="imagenes/dibujo1.png" alt="Dibujo para colorear">
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <footer>
+    Hecho por Mildred Sivilla Ramirez.
+  </footer>
+
+  <script>
+    const canvas = document.getElementById("canvas");
+    const ctx = canvas.getContext("2d");
+    const plantilla = document.getElementById("plantilla");
+    const contenedor = document.getElementById("contenedorDibujo");
+
+    const dibujos = [
+      "imagenes/dibujo1.png",
+      "imagenes/dibujo2.png",
+      "imagenes/dibujo3.png"
+    ];
+
+    let colorActual = "#a64246";
+    let grosor = 10;
+    let dibujando = false;
+    let borrador = false;
+    let historial = [];
+    let ultimoX = 0;
+    let ultimoY = 0;
+
+    function cambiarDibujo(indice) {
+      plantilla.onload = function() {
+        const ancho = plantilla.naturalWidth;
+        const alto = plantilla.naturalHeight;
+
+        canvas.width = ancho;
+        canvas.height = alto;
+
+        contenedor.style.aspectRatio = ancho + " / " + alto;
+
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        historial = [];
+
+        document.querySelectorAll(".boton-dibujo").forEach((boton, i) => {
+          boton.classList.toggle("activo", i === indice);
+        });
+      };
+
+      plantilla.src = dibujos[indice];
+
+      if (plantilla.complete && plantilla.naturalWidth > 0) {
+        plantilla.onload();
+      }
+    }
+
+    document.querySelectorAll(".color").forEach(boton => {
+      boton.addEventListener("click", function() {
+        colorActual = this.dataset.color;
+        borrador = false;
+
+        document.querySelectorAll(".color").forEach(b => {
+          b.classList.remove("activo");
+        });
+
+        this.classList.add("activo");
+      });
+    });
+
+    document.getElementById("colorPersonalizado").addEventListener("input", function() {
+      colorActual = this.value;
+      borrador = false;
+
+      document.querySelectorAll(".color").forEach(b => {
+        b.classList.remove("activo");
+      });
+    });
+
+    document.querySelectorAll(".opcion").forEach(boton => {
+      boton.addEventListener("click", function() {
+        grosor = Number(this.dataset.size);
+
+        document.querySelectorAll(".opcion").forEach(b => {
+          b.classList.remove("activo");
+        });
+
+        this.classList.add("activo");
+      });
+    });
+
+    function obtenerPosicion(evento) {
+      const rect = canvas.getBoundingClientRect();
+
+      return {
+        x: (evento.clientX - rect.left) * (canvas.width / rect.width),
+        y: (evento.clientY - rect.top) * (canvas.height / rect.height)
+      };
+    }
+
+    function guardarEstado() {
+      historial.push(ctx.getImageData(0, 0, canvas.width, canvas.height));
+
+      if (historial.length > 30) {
+        historial.shift();
+      }
+    }
+
+    canvas.addEventListener("pointerdown", function(evento) {
+      evento.preventDefault();
+
+      dibujando = true;
+      guardarEstado();
+
+      const posicion = obtenerPosicion(evento);
+
+      ultimoX = posicion.x;
+      ultimoY = posicion.y;
+
+      canvas.setPointerCapture(evento.pointerId);
+
+      ctx.beginPath();
+      ctx.arc(ultimoX, ultimoY, (borrador ? grosor * 2 : grosor) / 2, 0, Math.PI * 2);
+
+      if (borrador) {
+        ctx.clearRect(
+          ultimoX - grosor,
+          ultimoY - grosor,
+          grosor * 2,
+          grosor * 2
+        );
+      } else {
+        ctx.fillStyle = colorActual;
+        ctx.fill();
+      }
+    });
+
+    canvas.addEventListener("pointermove", function(evento) {
+      if (!dibujando) return;
+
+      evento.preventDefault();
+
+      const posicion = obtenerPosicion(evento);
+
+      ctx.beginPath();
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.lineWidth = borrador ? grosor * 2 : grosor;
+
+      if (borrador) {
+        ctx.globalCompositeOperation = "destination-out";
+      } else {
+        ctx.globalCompositeOperation = "source-over";
+        ctx.strokeStyle = colorActual;
+      }
+
+      ctx.moveTo(ultimoX, ultimoY);
+      ctx.lineTo(posicion.x, posicion.y);
+      ctx.stroke();
+
+      ctx.globalCompositeOperation = "source-over";
+
+      ultimoX = posicion.x;
+      ultimoY = posicion.y;
+    });
+
+    function terminarDibujo() {
+      dibujando = false;
+      ctx.globalCompositeOperation = "source-over";
+    }
+
+    canvas.addEventListener("pointerup", terminarDibujo);
+    canvas.addEventListener("pointercancel", terminarDibujo);
+    canvas.addEventListener("lostpointercapture", terminarDibujo);
+
+    function seleccionarBorrador() {
+      borrador = true;
+
+      document.querySelectorAll(".color").forEach(b => {
+        b.classList.remove("activo");
+      });
+    }
+
+    function deshacer() {
+      if (historial.length > 0) {
+        const estadoAnterior = historial.pop();
+        ctx.putImageData(estadoAnterior, 0, 0);
+      }
+    }
+
+    function limpiar() {
+      guardarEstado();
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+
+    cambiarDibujo(0);
+
+  </script>
+
+</body>
+</html>
